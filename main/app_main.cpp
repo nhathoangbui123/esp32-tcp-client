@@ -13,6 +13,7 @@
 #include "lwip/sockets.h"
 #include "config.h"
 #include "wifi.h"
+#include "secrets.h"
 
 #define HOST_IP_ADDR "192.168.0.200"
 
@@ -100,8 +101,8 @@ extern "C"  void app_main(){
     if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND) {
         ESP_ERROR_CHECK(nvs_flash_init());
     }
-    param.WN="NhatHoang";
-    param.WP="REDACTED";
+    param.WN=(char *)WIFI_SSID;
+    param.WP=(char *)WIFI_PASSWORD;
 
     //wifi
     if(wifi_init_sta()){
